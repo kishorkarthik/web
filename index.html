@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Web Builds — Kishor Karthik</title>
+  <title>Web Portfolio — Kishor Karthik</title>
+  <meta
+    name="description"
+    content="Web experiments, frontend builds, and interface studies by Kishor Karthik."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,10 +24,12 @@
 
       --background: #0f0f11;
       --surface: #16161a;
+      --surface-active: #1f1f26;
       --foreground: #c3c3c4;
       --bright: #f0f0f4;
       --muted: #959597;
       --accent: #3551f3;
+      --accent-text: #7b8fff;
       --border: #242428;
       --border-hover: #4c4c50;
 
@@ -35,128 +41,210 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       background: var(--background);
       color: var(--foreground);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 3.5rem 1.25rem 5rem;
+      padding: 3.25rem 1.25rem 4rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 2.25rem;
+    }
+
+    .topbar a {
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    .topbar a:hover {
+      color: var(--bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     header {
-      border-bottom: 1px solid var(--border);
       padding-bottom: 1.75rem;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin: 0 0 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.45rem);
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--bright);
+      line-height: 1.2;
     }
 
     .lead {
-      margin: 0.6rem 0 0;
-      max-width: 62ch;
+      margin: 0.7rem 0 0;
+      max-width: 60ch;
       color: var(--foreground);
+      font-size: 1rem;
     }
 
     .controls {
       display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
       gap: 0.75rem;
-      margin: 1.75rem 0 0;
       flex-wrap: wrap;
     }
 
-    input,
-    select {
+    input[type="search"] {
+      flex: 1 1 260px;
       background: var(--surface);
       color: var(--bright);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.62rem 0.85rem;
+      padding: 0.56rem 0.8rem;
       font-family: var(--font-sans);
       font-size: 0.92rem;
       transition: border-color 140ms ease, box-shadow 140ms ease;
     }
 
-    input {
-      flex: 1 1 260px;
-    }
-
-    input::placeholder {
+    input[type="search"]::placeholder {
       color: var(--muted);
     }
 
-    input:hover,
-    select:hover {
+    input[type="search"]:hover {
       border-color: var(--border-hover);
     }
 
-    input:focus,
-    select:focus,
-    a:focus-visible {
+    input[type="search"]:focus,
+    a:focus-visible,
+    button:focus-visible {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.2rem;
+      width: 100%;
+    }
+
+    .tab {
+      flex: 1;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 120ms ease, background-color 120ms ease;
+    }
+
+    .tab:hover {
+      color: var(--bright);
+    }
+
+    .tab[aria-pressed="true"] {
+      background: var(--surface-active);
+      color: var(--bright);
+    }
+
+    .tab .tab-count {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .tab[aria-pressed="true"] .tab-count {
+      color: var(--accent-text);
     }
 
     section {
       margin-top: 2.5rem;
     }
 
+    section[hidden] {
+      display: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
     h2 {
-      margin: 0 0 1rem;
-      font-size: 0.85rem;
+      margin: 0;
+      font-size: 0.82rem;
       font-family: var(--font-mono);
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
+    .count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .card {
+    .entries {
       display: flex;
       flex-direction: column;
+    }
+
+    .entry {
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.2rem;
-      transition: border-color 150ms ease, transform 150ms ease;
+      flex-wrap: wrap;
     }
 
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-
-    .card h3 {
+    .entry h3 {
       margin: 0;
       font-size: 1.05rem;
       font-weight: 600;
@@ -164,86 +252,176 @@
       letter-spacing: -0.01em;
     }
 
-    .card p {
-      margin: 0.45rem 0 0;
-      font-size: 0.92rem;
-      color: var(--foreground);
-    }
-
-    .tags {
+    .entry-links {
       display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-top: 0.85rem;
+      gap: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
     }
 
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+    .entry-links a {
       color: var(--foreground);
-      background: var(--background);
-      border: 1px solid var(--border);
-      padding: 0.18rem 0.52rem;
-      border-radius: 999px;
-    }
-
-    .links {
-      display: flex;
-      gap: 1rem;
-      font-size: 0.86rem;
-      font-family: var(--font-mono);
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .links a {
-      color: var(--bright);
       text-decoration: none;
     }
 
-    .links a.primary {
-      color: color-mix(in srgb, var(--accent) 55%, var(--bright));
+    .entry-links a.primary {
+      color: var(--accent-text);
     }
 
-    .links a:hover {
+    .entry-links a:hover {
+      color: var(--bright);
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+
+    .entry p {
+      margin: 0;
+      color: var(--foreground);
+      font-size: 0.95rem;
+      max-width: 64ch;
+    }
+
+    .meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .empty {
       color: var(--muted);
       font-size: 0.92rem;
-      margin: 0;
+      margin: 1rem 0 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      background: var(--surface);
+      color: var(--bright);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    footer a {
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      input[type="search"], .tab {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <main class="wrap" id="top">
+    <nav class="topbar" aria-label="Breadcrumb">
+      <a href="https://kishorkarthik.github.io/">← kishorkarthik.github.io</a>
+      <a
+        href="https://github.com/kishorkarthik/web/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >web/</a>
+    </nav>
+
     <header>
-      <p class="eyebrow">kishorkarthik.github.io/web/</p>
-      <h1>Web Portfolio</h1>
+      <h1>Web</h1>
       <p class="lead">
-        Curated web engineering work, frontend experiments, and multi-stack builds from the <code>web</code> monorepo.
+        Small web builds, interface experiments, and browser tools I’ve put together alongside my coursework and open-source work.
       </p>
       <div class="controls">
-        <input id="search" type="search" placeholder="Filter by title, stack, or summary..." autocomplete="off" />
-        <select id="tier" aria-label="Filter by tier">
-          <option value="all">All tiers</option>
-          <option value="featured">Featured only</option>
-          <option value="archive">Archive only</option>
-        </select>
+        <div class="search-row">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search builds, stack, or notes... (press /)"
+            autocomplete="off"
+          />
+        </div>
+        <div class="tabs" role="group" aria-label="Filter builds by tier">
+          <button class="tab" type="button" data-tier="all" aria-pressed="true">
+            All <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button class="tab" type="button" data-tier="featured" aria-pressed="false">
+            Featured <span class="tab-count" id="count-featured">0</span>
+          </button>
+          <button class="tab" type="button" data-tier="archive" aria-pressed="false">
+            Archive <span class="tab-count" id="count-archive">0</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <section>
-      <h2>Featured</h2>
-      <div id="featured" class="grid"></div>
+    <section id="featured-section">
+      <div class="section-head">
+        <h2>Featured</h2>
+        <span id="featured-count" class="count"></span>
+      </div>
+      <div id="featured" class="entries"></div>
     </section>
 
-    <section>
-      <h2>All Builds</h2>
-      <div id="all" class="grid"></div>
+    <section id="archive-section">
+      <div class="section-head">
+        <h2>More Builds</h2>
+        <span id="archive-count" class="count"></span>
+      </div>
+      <div id="archive" class="entries"></div>
     </section>
+
+    <section id="unified-section" hidden>
+      <div class="section-head">
+        <h2 id="unified-heading">Results</h2>
+        <span id="unified-count" class="count"></span>
+      </div>
+      <div id="unified" class="entries"></div>
+    </section>
+
+    <footer>
+      <span>© 2026 kishorkarthik · MIT License</span>
+      <div class="footer-links">
+        <a href="https://kishorkarthik.github.io/playbook">Playbook</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
   </main>
 
   <script>
@@ -258,40 +436,123 @@
         "'": "&#39;",
       }[ch]));
 
-    const cardHtml = (p) => {
-      const tags = (p.stack || [])
-        .map((s) => `<span class="tag">${escapeHtml(s)}</span>`)
-        .join("");
-      const sourceHref = p.repoPath ? `./${encodeURI(p.repoPath)}/` : "#";
-      const liveHref = p.liveUrl ? escapeHtml(p.liveUrl) : sourceHref;
+    const isSafeHref = (href) => {
+      if (!href) return false;
+      const trimmed = String(href).trim();
+      if (trimmed.startsWith("./") || trimmed.startsWith("/")) return true;
+      try {
+        const url = new URL(trimmed, window.location.href);
+        return url.protocol === "https:" || url.protocol === "http:";
+      } catch {
+        return false;
+      }
+    };
+
+    const matchesQuery = (p, q) => {
+      if (!q) return true;
+      const haystack = [p.title, p.summary, p.tier, ...(p.stack || [])].join(" ").toLowerCase();
+      return haystack.includes(q);
+    };
+
+    const entryHtml = (p) => {
+      const stackText = (p.stack || []).map(escapeHtml).join(" · ");
+      const rawRepo = p.repoPath ? `./${String(p.repoPath).replace(/^\/+/, "").replace(/\/?$/, "/")}` : "";
+      const sourceHref = isSafeHref(rawRepo) ? rawRepo : "";
+      const liveHref = isSafeHref(p.liveUrl) ? String(p.liveUrl).trim() : "";
+
+      const links = [];
+      if (liveHref) {
+        links.push(
+          `<a class="primary" href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer">Live →</a>`
+        );
+      } else if (sourceHref) {
+        links.push(`<a class="primary" href="${escapeHtml(sourceHref)}">Open →</a>`);
+      }
+
+      if (sourceHref && liveHref) {
+        links.push(`<a href="${escapeHtml(sourceHref)}">Source</a>`);
+      }
+
       return `
-        <article class="card">
-          <div>
+        <article class="entry">
+          <div class="entry-top">
             <h3>${escapeHtml(p.title)}</h3>
-            <p>${escapeHtml(p.summary)}</p>
-            <div class="tags">${tags}</div>
+            ${links.length ? `<div class="entry-links">${links.join("")}</div>` : ""}
           </div>
-          <div class="links">
-            <a class="primary" href="${liveHref}">Live build</a>
-            <a href="${escapeHtml(sourceHref)}">Source path</a>
-          </div>
+          <p>${escapeHtml(p.summary)}</p>
+          ${stackText ? `<div class="meta">${stackText}</div>` : ""}
         </article>`;
+    };
+
+    const emptyHtml = (msg) => `
+      <p class="empty">
+        <span>${escapeHtml(msg)}</span>
+        ${state.q || state.tier !== "all" ? '<button class="reset-btn" type="button" data-reset>Reset filters</button>' : ""}
+      </p>`;
+
+    const updateTabs = (textMatches) => {
+      const featuredTotal = textMatches.filter((p) => p.tier === "featured").length;
+      const archiveTotal = textMatches.filter((p) => p.tier !== "featured").length;
+
+      document.getElementById("count-all").textContent = textMatches.length;
+      document.getElementById("count-featured").textContent = featuredTotal;
+      document.getElementById("count-archive").textContent = archiveTotal;
+
+      document.querySelectorAll(".tab").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.tier === state.tier));
+      });
     };
 
     const render = () => {
       const q = state.q.trim().toLowerCase();
-      const matches = state.items.filter((p) => {
-        const tierOk = state.tier === "all" || p.tier === state.tier;
-        const haystack = [p.title, p.summary, ...(p.stack || [])].join(" ").toLowerCase();
-        const textOk = !q || haystack.includes(q);
-        return tierOk && textOk;
+      const textMatches = state.items.filter((p) => matchesQuery(p, q));
+      updateTabs(textMatches);
+
+      const featuredSection = document.getElementById("featured-section");
+      const archiveSection = document.getElementById("archive-section");
+      const unifiedSection = document.getElementById("unified-section");
+
+      // Show split editorial layout only when browsing "All" without an active search query.
+      const useSplitLayout = state.tier === "all" && !q;
+
+      if (useSplitLayout) {
+        const featured = textMatches.filter((p) => p.tier === "featured");
+        const archive = textMatches.filter((p) => p.tier !== "featured");
+
+        featuredSection.hidden = featured.length === 0 && archive.length > 0;
+        archiveSection.hidden = archive.length === 0 && featured.length > 0;
+        unifiedSection.hidden = true;
+
+        document.getElementById("featured-count").textContent = `${featured.length}`;
+        document.getElementById("archive-count").textContent = `${archive.length}`;
+        document.getElementById("featured").innerHTML =
+          featured.map(entryHtml).join("") || emptyHtml("No builds loaded yet.");
+        document.getElementById("archive").innerHTML =
+          archive.map(entryHtml).join("");
+        return;
+      }
+
+      const filtered = textMatches.filter((p) => {
+        if (state.tier === "featured") return p.tier === "featured";
+        if (state.tier === "archive") return p.tier !== "featured";
+        return true;
       });
 
-      const featured = matches.filter((p) => p.tier === "featured");
-      document.getElementById("featured").innerHTML =
-        featured.map(cardHtml).join("") || '<p class="empty">No featured builds match.</p>';
-      document.getElementById("all").innerHTML =
-        matches.map(cardHtml).join("") || '<p class="empty">No builds match.</p>';
+      featuredSection.hidden = true;
+      archiveSection.hidden = true;
+      unifiedSection.hidden = false;
+
+      const heading =
+        q
+          ? `Matches for "${state.q.trim()}"`
+          : state.tier === "featured"
+            ? "Featured"
+            : "Archive";
+
+      document.getElementById("unified-heading").textContent = heading;
+      document.getElementById("unified-count").textContent = `${filtered.length}`;
+      document.getElementById("unified").innerHTML =
+        filtered.map(entryHtml).join("") || emptyHtml("No builds match your current filter.");
     };
 
     fetch("./projects.json")
@@ -304,19 +565,42 @@
         render();
       })
       .catch(() => {
-        const fallback = '<p class="empty">Could not load projects.json yet.</p>';
-        document.getElementById("featured").innerHTML = fallback;
-        document.getElementById("all").innerHTML = fallback;
+        document.getElementById("featured-section").hidden = true;
+        document.getElementById("archive-section").hidden = true;
+        document.getElementById("unified-section").hidden = false;
+        document.getElementById("unified-heading").textContent = "Builds";
+        document.getElementById("unified").innerHTML =
+          '<p class="empty">Could not load projects.json yet.</p>';
       });
 
-    document.getElementById("search").addEventListener("input", (e) => {
+    const searchInput = document.getElementById("search");
+
+    searchInput.addEventListener("input", (e) => {
       state.q = e.target.value;
       render();
     });
 
-    document.getElementById("tier").addEventListener("change", (e) => {
-      state.tier = e.target.value;
-      render();
+    document.addEventListener("click", (e) => {
+      const tab = e.target.closest(".tab");
+      if (tab) {
+        state.tier = tab.dataset.tier;
+        render();
+        return;
+      }
+
+      if (e.target.matches("[data-reset]")) {
+        state.q = "";
+        state.tier = "all";
+        searchInput.value = "";
+        render();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInput.focus();
+      }
     });
   </script>
 </body>
