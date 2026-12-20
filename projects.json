@@ -1,0 +1,11 @@
+[
+  {
+    "id": "01-starter",
+    "title": "Starter Showcase Slice",
+    "stack": ["HTML", "CSS"],
+    "tier": "featured",
+    "summary": "Initial scaffold verifying the /web/ catalog and subpath routing.",
+    "liveUrl": "./projects/01-starter/",
+    "repoPath": "projects/01-starter"
+  }
+]
