@@ -320,15 +320,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       font-family: var(--font-mono);
       font-size: 0.8rem;
       color: var(--muted);
     }
 
+    .footer-copy {
+      white-space: nowrap;
+    }
+
     .footer-links {
       display: flex;
+      align-items: center;
       gap: 1.1rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .footer-playbook {
+        display: none;
+      }
     }
 
     footer a {
@@ -416,9 +429,9 @@
     </section>
 
     <footer>
-      <span>© 2026 kishorkarthik · MIT License</span>
+      <span class="footer-copy">© 2026 kishorkarthik · MIT License</span>
       <div class="footer-links">
-        <a href="https://kishorkarthik.github.io/playbook">Playbook</a>
+        <a class="footer-playbook" href="https://kishorkarthik.github.io/playbook">Playbook</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
