@@ -1,9 +1,27 @@
 [
   {
+    "id": "ex-o1",
+    "title": "iitm-ds-open-notes",
+    "stack": ["Docusaurus", "React", "TailwindCSS"],
+    "tier": "featured",
+    "summary": "Open source study notes for the IIT Madras BS Data Science and Applications programme, structured and maintained as a documentation site.",
+    "liveUrl": "https://iitm-ds-open-notes.vercel.app/",
+    "repoPath": "https://github.com/kishorkarthik/iitm-ds-open-notes"
+  },
+  {
+    "id": "ex-o2",
+    "title": "MudRox",
+    "stack": ["Next.js","node.js"],
+    "tier": "archive",
+    "summary": "A 2D off-road driving game built around satisfying vehicle physics.",
+    "liveUrl": "https://mudrox.vercel.app/",
+    "repoPath": "projects/01-starter"
+  },
+  {
     "id": "01-starter",
     "title": "Starter Showcase Slice",
     "stack": ["HTML", "CSS"],
-    "tier": "featured",
+    "tier": "archive",
     "summary": "Initial scaffold verifying the /web/ catalog and subpath routing.",
     "liveUrl": "./projects/01-starter/",
     "repoPath": "projects/01-starter"
