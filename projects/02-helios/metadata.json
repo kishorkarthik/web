@@ -1,0 +1,6 @@
+{
+  "name": "Ship MK-X",
+  "description": "Upgraded retro handheld vertical space shooter featuring 3 starfighters, bullet grazing, EMP bombs, destructible boss turrets, multi-biome sectors, and synthesized chiptune audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

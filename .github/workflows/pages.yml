@@ -27,6 +27,11 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Publish standalone Helios page
+        run: |
+          mkdir -p helios
+          cp projects/02-helios/public/helios.html helios/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
