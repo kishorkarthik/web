@@ -25,5 +25,14 @@
     "summary": "Initial scaffold verifying the /web/ catalog and subpath routing.",
     "liveUrl": "./projects/01-starter/",
     "repoPath": "projects/01-starter"
+  },
+  {
+    "id": "02-helios",
+    "title": "HELIOS",
+    "stack": ["React", "TypeScript", "Vite", "Canvas"],
+    "tier": "featured",
+    "summary": "A retro handheld vertical space shooter featuring three starfighters, multi-biome sectors, boss battles, and synthesized chiptune audio.",
+    "liveUrl": "./helios/",
+    "repoPath": "projects/02-helios"
   }
 ]
